@@ -26,6 +26,7 @@
         }
     },
     "require": {
+        "php": ">=7.2",
         "ext-curl": "*",
         "ext-json": "*",
         "ext-simplexml": "*"
