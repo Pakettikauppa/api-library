@@ -90,11 +90,11 @@ class Client
      *      );
      * ```
      *
-     * @param array $configs Accepted params are api_key, secret & base_uri.
+     * @param array|null $configs Accepted params are api_key, secret & base_uri.
      * @param string $use_config If configs contains more then one possible configuration, $use_config defines which to use
      * @throws \Exception
      */
-    public function __construct(array $configs = null, $use_config = null)
+    public function __construct(?array $configs = null, $use_config = null)
     {
         $this->configs = $configs;
 
@@ -437,7 +437,7 @@ class Client
     /**
      * Search pickup points.
      *
-     * @param int $postcode
+     * @param string $postcode
      * @param string $street_address
      * @param string $country
      * @param string $service_provider Limits results for to certain providers possible values are packet service codes (like 2103 for Postipaketti. Use listShippingMethods to get service codes).
@@ -447,13 +447,13 @@ class Client
      */
     public function searchPickupPoints($postcode = null, $street_address = null, $country = null, $service_provider = null, $limit = 5, $type = null)
     {
-        if ( ($postcode == null && $street_address == null) || (trim($postcode) == '' && trim($street_address) == '') ) {
+        if ( ($postcode == null && $street_address == null) || (trim((string) $postcode) == '' && trim((string) $street_address) == '') ) {
             return array();
         }
 
         $post_params = array(
-            'postcode'          => (string) trim($postcode),
-            'address'           => (string) trim($street_address),
+            'postcode'          => trim((string) $postcode),
+            'address'           => trim((string) $street_address),
             'country'           => (string) $country,
             'service_provider'  => (string) $service_provider,
             'limit'             => (int) $limit
@@ -667,12 +667,19 @@ class Client
 
         $response                   = curl_exec($ch);
 
+        $this->http_response_code   = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $this->http_error           = (curl_errno($ch)) ? curl_error($ch) : '';
+        $this->http_response        = $response;
+
         $this->log(sprintf("Response: %s\nData\n%s\n",
           $requestId,
           json_encode($response)
         ));
 
-        curl_close($ch);
+        // curl_close() has no effect since PHP 8.0 and is deprecated since PHP 8.5
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
 
         return $response;
     }

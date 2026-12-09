@@ -72,7 +72,7 @@ class Sender
      */
     public function setName1($name1)
     {
-        $this->name1 = trim($name1);
+        $this->name1 = trim((string) $name1);
     }
 
     /**
@@ -88,7 +88,7 @@ class Sender
      */
     public function setName2($name2)
     {
-        $this->name2 = trim($name2);
+        $this->name2 = trim((string) $name2);
     }
 
     /**
@@ -104,7 +104,7 @@ class Sender
      */
     public function setAddr1($addr1)
     {
-        $this->addr1 = trim($addr1);
+        $this->addr1 = trim((string) $addr1);
     }
 
     /**
@@ -120,7 +120,7 @@ class Sender
      */
     public function setAddr2($addr2)
     {
-        $this->addr2 = trim($addr2);
+        $this->addr2 = trim((string) $addr2);
     }
 
     /**
@@ -136,7 +136,7 @@ class Sender
      */
     public function setAddr3($addr3)
     {
-        $this->addr3 = trim($addr3);
+        $this->addr3 = trim((string) $addr3);
     }
 
     /**
@@ -152,7 +152,7 @@ class Sender
      */
     public function setPostcode($postcode)
     {
-        $this->postcode = trim($postcode);
+        $this->postcode = trim((string) $postcode);
     }
 
     /**
@@ -168,7 +168,7 @@ class Sender
      */
     public function setCity($city)
     {
-        $this->city = trim($city);
+        $this->city = trim((string) $city);
     }
 
     /**
@@ -184,7 +184,7 @@ class Sender
      */
     public function setCountry($country)
     {
-        $this->country = trim($country);
+        $this->country = trim((string) $country);
     }
 
     /**
@@ -200,7 +200,7 @@ class Sender
      */
     public function setPhone($phone)
     {
-        $this->phone = trim($phone);
+        $this->phone = trim((string) $phone);
     }
 
     /**
@@ -216,7 +216,7 @@ class Sender
      */
     public function setVatcode($vatcode)
     {
-        $this->vatcode = trim($vatcode);
+        $this->vatcode = trim((string) $vatcode);
     }
 
     /**
@@ -224,7 +224,7 @@ class Sender
      */
     public function setEmail($email)
     {
-        $this->email = trim($email);
+        $this->email = trim((string) $email);
     }
 
     /**

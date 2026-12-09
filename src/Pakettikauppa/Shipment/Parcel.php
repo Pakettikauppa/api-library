@@ -119,7 +119,7 @@ class Parcel
      */
     public function setVolume($volume)
     {
-        $this->volume = round($volume, 4);
+        $this->volume = round((float) $volume, 4);
     }
 
     /**

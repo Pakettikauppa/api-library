@@ -7,15 +7,16 @@ class SimpleXMLElement extends \SimpleXMLElement
   /**
    * Escapes input text
    *
-   * @param string
-   * @param string|null
-   * @param string|null
+   * @param string $qualifiedName
+   * @param string|null $value
+   * @param string|null $namespace
+   * @return SimpleXMLElement|null
    */
-  public function addChild(string $qualifiedName, ?string $value = null, ?string $namespace = null): ?SimpleXMLElement
+  public function addChild($qualifiedName, $value = null, $namespace = null): ?SimpleXMLElement
   {
-    if ( $value != null )
+    if ( $value !== null && $value !== '' )
     {
-      $value = htmlspecialchars($value, ENT_XML1);
+      $value = htmlspecialchars((string) $value, ENT_XML1);
     }
 
     return parent::addChild($qualifiedName, $value, $namespace);
